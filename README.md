@@ -6,7 +6,14 @@ A minimal shell script to enable TCP BBR on Linux without modifying the kernel.
 
 Traditional congestion control algorithms such as Reno and CUBIC treat packet loss as the main sign of congestion and cut their sending rate sharply when it happens. On long-distance or lossy links, this leaves much of the bandwidth unused.
 
-BBR (Bottleneck Bandwidth and Round-trip propagation time) instead measures the link's bottleneck bandwidth and minimum RTT, and sends at the rate the link can actually carry. It doesn't rely on packet loss as its main signal and keeps queues short, so it usually gets higher throughput and lower latency on high-latency or cross-network links.
+BBR (Bottleneck Bandwidth and Round-trip propagation time) works differently:
+
+- Measures the bottleneck bandwidth and minimum RTT to model what the link can carry
+- Probes for available bandwidth to keep the pipe full
+- Doesn't rely on packet loss as its main congestion signal
+- Keeps queues short, so latency stays low while throughput stays near the link's limit
+
+The result is usually higher throughput on high-latency or cross-network links.
 
 ## Requirements
 
