@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Enable TCP BBR on Linux (kernel >= 4.9). Usage: sudo ./bbr.sh
+# Enable TCP BBR on Linux (kernel >= 4.9).
+
 set -e
 
 SYSCTL_CONF=/etc/sysctl.d/99-bbr.conf
