@@ -27,13 +27,6 @@ The result is usually higher throughput on high-latency or cross-network links.
 curl -fsSL https://raw.githubusercontent.com/xjasonlyu/enable-bbr/main/bbr.sh | sudo bash
 ```
 
-Or download it and run it locally:
-
-```bash
-curl -fsSLO https://raw.githubusercontent.com/xjasonlyu/enable-bbr/main/bbr.sh
-sudo bash bbr.sh
-```
-
 ## What it does
 
 1. Checks that it is running as root.
