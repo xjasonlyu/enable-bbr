@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Raise TCP buffer limits on Linux for high-bandwidth, high-latency links.
+# Apply TCP tuning on Linux.
 
 set -e
 
