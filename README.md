@@ -1,6 +1,6 @@
 # Enable BBR
 
-A minimal shell script to enable TCP BBR on Linux without modifying the kernel.
+A minimal shell script to enable TCP BBR on Linux without modifying the kernel, and a separate script for TCP tuning.
 
 ## Why BBR
 
@@ -62,4 +62,34 @@ The first should list `bbr`, and the second should print `net.ipv4.tcp_congestio
 ```bash
 sudo rm /etc/sysctl.d/99-bbr.conf
 sudo sysctl -w net.ipv4.tcp_congestion_control=cubic
+```
+
+## TCP tuning
+
+`tcp-tuning.sh` applies TCP tuning settings.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xjasonlyu/enable-bbr/main/tcp-tuning.sh | sudo bash
+```
+
+It writes `/etc/sysctl.d/99-tcp-tuning.conf` and applies it. The settings are kept across reboots.
+
+It currently raises the TCP buffer limits. On links with high bandwidth and high latency, the kernel's defaults can cap throughput.
+
+- `tcp_rmem` / `tcp_wmem` set the minimum, default and maximum buffer sizes that the kernel auto-tunes between.
+- `rmem_max` / `wmem_max` cap the buffer sizes that applications can request themselves with `SO_RCVBUF` / `SO_SNDBUF`.
+
+Each connection only grows its buffers as far as it needs, but on hosts with little memory and many connections, large buffers add up.
+
+Check the values:
+
+```bash
+sudo sysctl net.core.rmem_max net.core.wmem_max
+sudo sysctl net.ipv4.tcp_rmem net.ipv4.tcp_wmem
+```
+
+To undo, remove the file. The kernel defaults come back after a reboot:
+
+```bash
+sudo rm /etc/sysctl.d/99-tcp-tuning.conf
 ```
