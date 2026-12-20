@@ -3,7 +3,7 @@
 
 set -e
 
-SYSCTL_CONF=/etc/sysctl.d/99-tcp-tuning.conf
+readonly SYSCTL_CONF=/etc/sysctl.d/99-tcp-tuning.conf
 
 die() { echo "Error: $*" >&2; exit 1; }
 
