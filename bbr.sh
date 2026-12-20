@@ -22,12 +22,16 @@ modprobe tcp_bbr 2>/dev/null || true
 grep -qw bbr /proc/sys/net/ipv4/tcp_available_congestion_control ||
   die "BBR is not available in this kernel."
 
-# Apply sysctl (persistent)
+# Write persistent configuration
 if [[ -e $SYSCTL_CONF ]]; then action=Updated; else action=Created; fi
+
 cat > "$SYSCTL_CONF" <<EOF
 net.core.default_qdisc = fq
 net.ipv4.tcp_congestion_control = bbr
 EOF
+
 echo "$action $SYSCTL_CONF"
+
+# Apply configuration
 sysctl -p "$SYSCTL_CONF" || die "Failed to apply sysctl settings."
 echo "BBR enabled."
