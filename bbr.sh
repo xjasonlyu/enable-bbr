@@ -7,7 +7,8 @@ SYSCTL_CONF=/etc/sysctl.d/99-bbr.conf
 
 die() { echo "Error: $*" >&2; exit 1; }
 
-# Check root
+# Check platform and privileges
+[[ $(uname -s) == Linux ]] || die "This script requires Linux."
 [[ $EUID -eq 0 ]] || die "Please run as root (sudo ./bbr.sh)."
 
 # Check kernel >= 4.9
